@@ -1,6 +1,30 @@
 import { app } from "./app.js";
+import { dom } from "./dom.js";
 
 let myApp = app();
+
+dom(myApp);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// let myApp = app();
 
 // console.log("1. Default Project:", myApp.getActiveProj().getName()); // خروجی: "Inbox"
 
