@@ -3,7 +3,7 @@ import { dom } from "./dom.js";
 
 let myApp = app();
 
-dom(myApp);
+// dom(myApp);
 
 
 
@@ -28,10 +28,10 @@ dom(myApp);
 
 // console.log("1. Default Project:", myApp.getActiveProj().getName()); // خروجی: "Inbox"
 
-// // ۲. افزودن کار به پروژه پیش‌فرض
-// myApp.addProjectTodo("Task 1", "Desc 1", "2026-11-25", "High");
-// console.log("2. Inbox Todos Count:", myApp.getActiveProj().getTodos().length); // خروجی: 1
-// console.log("2. First Todo Title:", myApp.getActiveProj().getTodos()[0].getTitle()); // خروجی: "Task 1"
+// ۲. افزودن کار به پروژه پیش‌فرض
+myApp.addProjectTodo("Task 1", "Desc 1", "2026-11-25", "High");
+console.log("2. Inbox Todos Count:", myApp.getActiveProj().getTodos().length); // خروجی: 1
+console.log("2. First Todo Title:", myApp.getActiveProj().getTodos()[0].getTitle()); // خروجی: "Task 1"
 
 // // ۳. ساخت پروژه جدید و فعال‌سازی آن
 // myApp.addProject("Work");
@@ -54,3 +54,4 @@ dom(myApp);
 
 // myApp.removeProject(workProjId);
 // console.log("5. Active Project After Deleting Work:", myApp.getActiveProj().getName()); // خروجی: "Inbox"
+dom(myApp);
