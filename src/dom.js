@@ -4,10 +4,27 @@ export function dom(myApp) {
     const projectList = document.querySelector(".projectList");
     projectList.innerHTML = "";
     let projects = myApp.getProjects();
-    projects.forEach((project) => {
+    projects.forEach((project, index) => {
       const list = document.createElement("li");
       projectList.appendChild(list);
-      list.textContent = project.getName();
+      list.addEventListener("click", () => {
+        myApp.setActiveProj(project.getId());
+        renderTodos();
+      });
+      const projName = document.createElement("div");
+      list.appendChild(projName);
+      if (index !== 0) {
+        const deleteProj = document.createElement("button");
+        list.appendChild(deleteProj);
+        deleteProj.innerText = "Delete";
+        deleteProj.addEventListener("click", (e) => {
+          e.stopPropagation();
+          myApp.removeProject(project.getId());
+          renderProjects();
+          renderTodos();
+        });
+      }
+      projName.textContent = project.getName();
       list.dataset.id = project.getId();
     });
   }
@@ -25,6 +42,9 @@ export function dom(myApp) {
       todoList.appendChild(todoContainer);
       todoContainer.textContent = todo.getTitle();
       todoContainer.dataset.id = todo.getId();
+      const todoDescription = document.createElement("p");
+      todoContainer.appendChild(todoDescription);
+      todoDescription.textContent = todo.getDescription();
       const todoDate = document.createElement("p");
       todoContainer.appendChild(todoDate);
       todoDate.textContent = todo.getDate();
@@ -58,7 +78,36 @@ export function dom(myApp) {
     });
   }
 
+  function renderAddTodo() {
+    const addTodoBtn = document.querySelector(".addTodoBtn");
+    const todoDialog = document.querySelector(".todoDialog");
+    const cancelTodoBtn = document.querySelector(".cancelTodoBtn");
+    const todoForm = document.querySelector(".todoForm");
+
+    addTodoBtn.addEventListener("click", () => {
+      todoDialog.showModal();
+    });
+
+    cancelTodoBtn.addEventListener("click", () => {
+      todoForm.reset();
+      todoDialog.close();
+    });
+    todoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(todoForm);
+      const formTitle = data.get("title");
+      const formDescription = data.get("description");
+      const formDate = data.get("todoDate");
+      const formPriority = data.get("priority");
+      myApp.addProjectTodo(formTitle, formDescription, formDate, formPriority);
+      todoForm.reset();
+      todoDialog.close();
+      renderTodos();
+    });
+  }
+
   renderProjects();
   renderTodos();
   renderAddProject();
+  renderAddTodo();
 }

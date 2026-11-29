@@ -22,6 +22,23 @@
       <div class="main">
         <div class="projectTitle"></div>
         <div class="todoList"></div>
+
+        <button class="addTodoBtn">Add Task</button>
+        <dialog class="todoDialog">
+          <form class="todoForm">
+            <label for="title">Enter Task title: </label>
+            <input type="text" name="title" id="title" required />
+            <input type="text" name="description" />
+            <input type="date" name="todoDate" required />
+            <select class="priority" name="priority">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button type="submit">Create</button>
+            <button type="button" class="cancelTodoBtn">Cancel</button>
+          </form>
+        </dialog>
       </div>
     </div>
   </body>
