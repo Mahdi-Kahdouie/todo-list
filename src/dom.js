@@ -1,4 +1,8 @@
 export function dom(myApp) {
+  let editingTodo = null;
+  const todoDialog = document.querySelector(".todoDialog");
+  const todoForm = document.querySelector(".todoForm");
+  const submitBtn = todoForm.querySelector('button[type="submit"]');
   function renderProjects() {
     const sideBar = document.querySelector(".sideBar");
     const projectList = document.querySelector(".projectList");
@@ -32,6 +36,7 @@ export function dom(myApp) {
   function renderTodos() {
     const main = document.querySelector(".main");
     const projectTitle = document.querySelector(".projectTitle");
+
     projectTitle.innerHTML = "";
     projectTitle.textContent = myApp.getActiveProj().getName();
     const todoList = document.querySelector(".todoList");
@@ -40,8 +45,24 @@ export function dom(myApp) {
     todos.forEach((todo) => {
       const todoContainer = document.createElement("div");
       todoList.appendChild(todoContainer);
-      todoContainer.textContent = todo.getTitle();
+      const checkBox = document.createElement("input");
+      checkBox.type = "checkbox";
+      checkBox.checked = todo.getIsComplete();
+      todoContainer.appendChild(checkBox);
+      checkBox.addEventListener("change", () => {
+        todo.giveToggle();
+        renderTodos();
+      });
+
+      checkBox.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+
+      const todoTitle = document.createElement("p");
+      todoContainer.appendChild(todoTitle);
+      todoTitle.textContent = todo.getTitle();
       todoContainer.dataset.id = todo.getId();
+
       const todoDescription = document.createElement("p");
       todoContainer.appendChild(todoDescription);
       todoDescription.textContent = todo.getDescription();
@@ -51,6 +72,26 @@ export function dom(myApp) {
       const todoPriority = document.createElement("p");
       todoContainer.appendChild(todoPriority);
       todoPriority.textContent = todo.getPriority();
+
+      const deleteTodo = document.createElement("button");
+      todoContainer.appendChild(deleteTodo);
+      deleteTodo.innerText = "Delete";
+      deleteTodo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        myApp.removeProjectTodo(todo.getId());
+
+        renderTodos();
+      });
+
+      todoContainer.addEventListener("click", () => {
+        editingTodo = todo;
+        todoForm.elements.title.value = todo.getTitle();
+        todoForm.elements.description.value = todo.getDescription();
+        todoForm.elements.todoDate.value = todo.getDate();
+        todoForm.elements.priority.value = todo.getPriority();
+        submitBtn.textContent = "Save";
+        todoDialog.showModal();
+      });
     });
   }
 
@@ -80,15 +121,19 @@ export function dom(myApp) {
 
   function renderAddTodo() {
     const addTodoBtn = document.querySelector(".addTodoBtn");
-    const todoDialog = document.querySelector(".todoDialog");
+    // const todoDialog = document.querySelector(".todoDialog");
     const cancelTodoBtn = document.querySelector(".cancelTodoBtn");
-    const todoForm = document.querySelector(".todoForm");
+    // const todoForm = document.querySelector(".todoForm");
 
     addTodoBtn.addEventListener("click", () => {
+      editingTodo = null;
+      submitBtn.textContent = "Create";
+      todoForm.reset();
       todoDialog.showModal();
     });
 
     cancelTodoBtn.addEventListener("click", () => {
+      editingTodo = null;
       todoForm.reset();
       todoDialog.close();
     });
@@ -99,7 +144,21 @@ export function dom(myApp) {
       const formDescription = data.get("description");
       const formDate = data.get("todoDate");
       const formPriority = data.get("priority");
-      myApp.addProjectTodo(formTitle, formDescription, formDate, formPriority);
+      if (editingTodo) {
+        editingTodo.updateTodo(
+          formTitle,
+          formDescription,
+          formDate,
+          formPriority,
+        );
+        editingTodo = null;
+      } else
+        myApp.addProjectTodo(
+          formTitle,
+          formDescription,
+          formDate,
+          formPriority,
+        );
       todoForm.reset();
       todoDialog.close();
       renderTodos();
