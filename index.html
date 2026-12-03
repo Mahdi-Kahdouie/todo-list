@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+  <script defer src="main.js"></script></head>
+  <body>
+    <div class="container">
+      <div class="sideBar">
+        <ul class="projectList"></ul>
+        <button class="addProjectBtn">Add Project</button>
+        <dialog class="projectDialog">
+          <form class="projectForm">
+            <label for="name">Enter Project name: </label>
+            <input type="text" name="name" id="name" required />
+            <button type="submit">Create</button>
+            <button type="button" class="cancelProjectBtn">Cancel</button>
+          </form>
+        </dialog>
+      </div>
+      <div class="main">
+        <div class="projectTitle"></div>
+        <div class="todoList"></div>
+
+        <button class="addTodoBtn">Add Task</button>
+        <dialog class="todoDialog">
+          <form class="todoForm">
+            <label for="title">Enter Task title: </label>
+            <input type="text" name="title" id="title" required />
+            <label for="description">Enter Task description: </label>
+            <input type="text" name="description" id="description" />
+            <label for="todoDate">Date: </label>
+            <input type="date" name="todoDate" id="todoDate" required />
+            <label for="priority">Priority: </label>
+            <select class="priority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button type="submit">Create</button>
+            <button type="button" class="cancelTodoBtn">Cancel</button>
+          </form>
+        </dialog>
+      </div>
+    </div>
+  </body>
+</html>
