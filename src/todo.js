@@ -10,6 +10,7 @@ export function createTodo(
   const getDescription = () => description;
   const getDate = () => date;
   const getPriority = () => priority;
+
   function giveToggle() {
     isComplete = !isComplete;
   }
@@ -25,6 +26,15 @@ export function createTodo(
 
   const getId = () => id;
 
+  const toJSON = () => ({
+    title,
+    description,
+    date,
+    priority,
+    isComplete,
+    id,
+  });
+
   return {
     getTitle,
     getDescription,
@@ -34,5 +44,6 @@ export function createTodo(
     getIsComplete,
     updateTodo,
     getId,
+    toJSON,
   };
 }

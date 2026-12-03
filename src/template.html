@@ -28,12 +28,15 @@
           <form class="todoForm">
             <label for="title">Enter Task title: </label>
             <input type="text" name="title" id="title" required />
-            <input type="text" name="description" />
-            <input type="date" name="todoDate" required />
+            <label for="description">Enter Task description: </label>
+            <input type="text" name="description" id="description" />
+            <label for="todoDate">Date: </label>
+            <input type="date" name="todoDate" id="todoDate" required />
+            <label for="priority">Priority: </label>
             <select class="priority" name="priority">
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
               <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
             </select>
             <button type="submit">Create</button>
             <button type="button" class="cancelTodoBtn">Cancel</button>
